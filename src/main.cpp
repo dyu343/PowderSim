@@ -1,14 +1,22 @@
-#include <iostream>
-#include "cell_types.h"
+#include "raylib.h"
 
 int main() {
-    using namespace Types;
+    const int screenWidth = 800;
+    const int screenHeight = 450;
 
-    std::cout << "Hello, world!\n";
+    InitWindow(screenWidth, screenHeight, "raylib basic example");
 
-    std::cout << CellType::SAND << "\n";
+    SetTargetFPS(60);
 
-    std::cout << "ASDSDASDAD\n";
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawText("Hello, raylib!", 190, 200, 20, LIGHTGRAY);
+        EndDrawing();
+    }
+
+    CloseWindow();
 
     return 0;
 }
