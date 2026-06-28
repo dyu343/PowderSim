@@ -10,7 +10,7 @@ namespace Types {
         cell_count
     };
 
-    inline constexpr Color CellTypeColors[COUNT] = {
+    inline constexpr Color CellTypeColors[cell_count] = {
         { 0,   0,   0,   255 },
         { 194, 178, 128, 255 },
         { 64,  164, 223, 255 },

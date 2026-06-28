@@ -13,7 +13,7 @@ int main() {
     constexpr int screenHeight = 800;
     
     // Represents the state of the grid. Each element represents a cell type.
-    Types::CellType grid[GRID_WIDTH][GRID_HEIGHT];
+    Types::CellType grid[GRID_WIDTH][GRID_HEIGHT] = {};
 
     // Maps grid data to 8-bit RGB colours. 
     // Chunks of 3 representing colours for a pixel.
@@ -42,14 +42,15 @@ int main() {
         SetShaderValueTexture(shader, sampler2Dloc, grid_texture);
 
         BeginDrawing();
-
+        
             BeginShaderMode(shader);
                 DrawTextureRec(grid_texture, viewport, {0, 0}, WHITE);
             EndShaderMode();
-
+            
             DrawFPS(20, 10);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
+        UpdateTexture(grid_texture, color_buffer.data());
     }
 
     UnloadTexture(grid_texture);
