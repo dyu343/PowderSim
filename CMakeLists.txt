@@ -22,3 +22,9 @@ target_link_libraries(game
     PRIVATE 
         raylib
 )
+
+if (MSVC)
+    target_compile_options(game PRIVATE /W4)
+else()
+    target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic)
+endif()
