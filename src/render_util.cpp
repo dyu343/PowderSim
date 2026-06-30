@@ -1,6 +1,9 @@
+#include "simulation_context.h"
 #include "render_util.h"
 
-void RenderUtils::generateColorBuffer(std::vector<std::uint8_t>& color_buffer, Types::CellType (&grid)[constants::GRID_WIDTH][constants::GRID_HEIGHT]) {
+using std::vector;
+
+void RenderUtils::generateColorBuffer(vector<std::uint8_t>& color_buffer, Grid& grid) {
     using namespace constants;
     using namespace Types;
 
@@ -8,17 +11,16 @@ void RenderUtils::generateColorBuffer(std::vector<std::uint8_t>& color_buffer, T
 
     for (int h = 0; h < GRID_HEIGHT; ++h) {
         for (int w = 0; w < GRID_WIDTH; ++w) {
-            CellType cell_type = grid[w][h];
+            CellType cell_type = grid.data[h * GRID_WIDTH + w];
 
             color_buffer.push_back(CellTypeColors[cell_type].r);
             color_buffer.push_back(CellTypeColors[cell_type].g);
             color_buffer.push_back(CellTypeColors[cell_type].b);
         }
     }
-
 }
 
-Texture2D RenderUtils::generateTexture(std::vector<std::uint8_t>& color_buffer) {
+Texture2D RenderUtils::generateTexture(vector<std::uint8_t>& color_buffer) {
     Image grid_image {};
     grid_image.width = constants::GRID_WIDTH;
     grid_image.height = constants::GRID_HEIGHT;

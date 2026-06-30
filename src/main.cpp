@@ -3,35 +3,20 @@
 #include <cstdint>
 #include <cmath>
 #include "raylib.h"
+#include "simulation_context.h"
 #include "cell_types.h"
 #include "constants.h"
 #include "render_util.h"
 
-void pollInput(Types::CellType (&grid)[constants::GRID_WIDTH][constants::GRID_HEIGHT]) {
-    using namespace constants;
-
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-        int grid_x = static_cast<float> (GetMouseX()) / GetScreenWidth() * GRID_WIDTH;
-        int grid_y = static_cast<float> (GetMouseY()) / GetScreenHeight() * GRID_HEIGHT;
-
-        std::cout << grid_x << "," << grid_y << "\n";
-
-        if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
-            grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
-        {
-            grid[grid_x][grid_y] = Types::CellType::SAND;
-        }
-    }
-};
+void pollInput(Grid& grid);
 
 int main() {
     using namespace constants;
 
     constexpr unsigned int screenWidth = 800;
     constexpr unsigned int screenHeight = 800;
-    
-    // Represents the state of the grid. Each element represents a cell type.
-    Types::CellType grid[GRID_WIDTH][GRID_HEIGHT] = {};
+
+    SimulationContext context = SimulationContext::get();
 
     // Maps grid data to 8-bit RGB colours. 
     // Chunks of 3 representing colours for a pixel.
@@ -54,7 +39,7 @@ int main() {
         ClearBackground(BLACK);
     
         // Populate color buffer
-        RenderUtils::generateColorBuffer(color_buffer, grid);
+        RenderUtils::generateColorBuffer(color_buffer, context.getGrid());
     
         int sampler2Dloc = GetShaderLocation(shader, "texture0");
         SetShaderValueTexture(shader, sampler2Dloc, grid_texture);
@@ -74,7 +59,7 @@ int main() {
             DrawFPS(20, 10);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
-        pollInput(grid);
+        pollInput(context.getGrid());
 
         // Update active texture to current state of grid.
         UpdateTexture(grid_texture, color_buffer.data());
@@ -85,3 +70,18 @@ int main() {
 
     return 0;
 }
+
+void pollInput(Grid& grid) {
+    using namespace constants;
+
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        int grid_x = static_cast<float> (GetMouseX()) / GetScreenWidth() * GRID_WIDTH;
+        int grid_y = static_cast<float> (GetMouseY()) / GetScreenHeight() * GRID_HEIGHT;
+
+        if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
+            grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
+        {
+            grid.data[grid_y * GRID_WIDTH + grid_x] = Types::CellType::SAND;
+        }
+    }
+};

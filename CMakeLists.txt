@@ -13,6 +13,8 @@ target_sources(game
     PRIVATE
         src/main.cpp
         src/render_util.cpp
+        src/simulation_context.cpp
+        src/grid.cpp
 )
 target_include_directories(game
     PRIVATE
