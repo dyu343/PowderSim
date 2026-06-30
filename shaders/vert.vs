@@ -1,7 +1,10 @@
 #version 330
 
+uniform uint viewportWidth;
+uniform uint viewportHeight;
+
 in vec3 vertexPosition;
-in vec2 vertexTexCoord;
+in vec2 vertexTexCoord; // tex coord depends on dimensions of rectangle.
 in vec4 vertexColor;
 
 uniform mat4 mvp;

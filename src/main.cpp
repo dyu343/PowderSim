@@ -7,7 +7,7 @@
 #include "constants.h"
 #include "render_util.h"
 
-void pollInput(Types::CellType (&grid)[constants::GRID_HEIGHT][constants::GRID_HEIGHT]) {
+void pollInput(Types::CellType (&grid)[constants::GRID_WIDTH][constants::GRID_HEIGHT]) {
     using namespace constants;
 
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
@@ -27,8 +27,8 @@ void pollInput(Types::CellType (&grid)[constants::GRID_HEIGHT][constants::GRID_H
 int main() {
     using namespace constants;
 
-    constexpr int screenWidth = 800;
-    constexpr int screenHeight = 800;
+    constexpr unsigned int screenWidth = 800;
+    constexpr unsigned int screenHeight = 800;
     
     // Represents the state of the grid. Each element represents a cell type.
     Types::CellType grid[GRID_WIDTH][GRID_HEIGHT] = {};
@@ -62,7 +62,13 @@ int main() {
         BeginDrawing();
         
             BeginShaderMode(shader);
-                DrawTextureRec(grid_texture, viewport, {0, 0}, WHITE);
+                DrawTexturePro(grid_texture, 
+                    {0, 0, static_cast<float>(grid_texture.width), static_cast<float>(grid_texture.height)},
+                    viewport,
+                    {0,0},
+                    0.0,
+                    RAYWHITE
+                );
             EndShaderMode();
             
             DrawFPS(20, 10);
