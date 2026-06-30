@@ -8,8 +8,6 @@
 #include "constants.h"
 #include "render_util.h"
 
-void pollInput(Grid& grid);
-
 int main() {
     using namespace constants;
 
@@ -59,7 +57,7 @@ int main() {
             DrawFPS(20, 10);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
-        pollInput(context.getGrid());
+        context.pollInput();
 
         // Update active texture to current state of grid.
         UpdateTexture(grid_texture, color_buffer.data());
@@ -70,18 +68,3 @@ int main() {
 
     return 0;
 }
-
-void pollInput(Grid& grid) {
-    using namespace constants;
-
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-        int grid_x = static_cast<float> (GetMouseX()) / GetScreenWidth() * GRID_WIDTH;
-        int grid_y = static_cast<float> (GetMouseY()) / GetScreenHeight() * GRID_HEIGHT;
-
-        if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
-            grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
-        {
-            grid.put(grid_y, grid_x, Types::CellType::SAND);
-        }
-    }
-};

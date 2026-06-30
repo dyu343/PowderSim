@@ -7,11 +7,10 @@
 class SimulationContext {
 private:
     Grid grid;
-    SimulationContext();
 public:
     static SimulationContext& get();
     Grid& getGrid();
-    
-    void handleInput();
+
+    void pollInput();
     void step();
 };
