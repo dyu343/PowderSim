@@ -81,7 +81,7 @@ void pollInput(Grid& grid) {
         if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
             grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
         {
-            grid.data[grid_y * GRID_WIDTH + grid_x] = Types::CellType::SAND;
+            grid.put(grid_y, grid_x, Types::CellType::SAND);
         }
     }
 };

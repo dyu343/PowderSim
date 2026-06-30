@@ -11,6 +11,7 @@ private:
 public:
     static SimulationContext& get();
     Grid& getGrid();
+    
     void handleInput();
     void step();
 };

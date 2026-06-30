@@ -9,9 +9,9 @@ void RenderUtils::generateColorBuffer(vector<std::uint8_t>& color_buffer, Grid& 
 
     color_buffer.clear();
 
-    for (int h = 0; h < GRID_HEIGHT; ++h) {
-        for (int w = 0; w < GRID_WIDTH; ++w) {
-            CellType cell_type = grid.data[h * GRID_WIDTH + w];
+    for (int r = 0; r < GRID_HEIGHT; ++r) {
+        for (int c = 0; c < GRID_WIDTH; ++c) {
+            CellType cell_type = grid.get(r, c);
 
             color_buffer.push_back(CellTypeColors[cell_type].r);
             color_buffer.push_back(CellTypeColors[cell_type].g);
