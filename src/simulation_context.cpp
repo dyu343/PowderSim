@@ -32,10 +32,13 @@ void SimulationContext::pollInput() {
         int grid_y = static_cast<float> (GetMouseY()) / GetScreenHeight() * GRID_HEIGHT;
 
         if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
-            grid_y < GRID_HEIGHT - 1 && grid_y >= 0 &&
-            getGrid().get(grid_y, grid_x) == Types::CellType::EMPTY) 
+            grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
         {
             getGrid().put(grid_y, grid_x, selected);
+            getGrid().put(grid_y-1, grid_x, selected);
+            getGrid().put(grid_y+1, grid_x, selected);
+            getGrid().put(grid_y, grid_x-1, selected);
+            getGrid().put(grid_y, grid_x+1, selected);
         }
     }
 };
@@ -57,14 +60,20 @@ void SimulationContext::step(float dt) {
 
             if (cell == CellType::EMPTY) continue;
 
-            if (cell == CellType::SAND &&
-                y < constants::GRID_HEIGHT-1 &&
-                readGrid.get(y + 1, x) == CellType::EMPTY) 
-            {
-                writeGrid.put(y + 1, x, cell);
-            } else {
-                writeGrid.put(y, x, cell);
+            if (cell == CellType::SAND && y < constants::GRID_HEIGHT-1) {
+                if (readGrid.get(y + 1, x) == CellType::EMPTY) {
+                    writeGrid.put(y + 1, x, CellType::SAND);
+                } else if (readGrid.get(y + 1, x - 1) == CellType::EMPTY) {
+                    writeGrid.put(y + 1, x - 1, CellType::SAND);
+                } else if (readGrid.get(y + 1, x + 1) == CellType::EMPTY) {
+                    writeGrid.put(y + 1, x + 1, CellType::SAND);
+                } else {
+                    writeGrid.put(y, x, CellType::SAND);
+                }
             }
+
+            if (cell == CellType::WALL)
+                writeGrid.put(y, x, CellType::WALL);
         }
     }
 
