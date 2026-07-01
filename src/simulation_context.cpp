@@ -20,14 +20,22 @@ Grid& SimulationContext::getGrid() {
 void SimulationContext::pollInput() {
     using namespace constants;
 
+    if (IsKeyPressed(KEY_ONE))
+        selected = Types::CellType::SAND;
+    if (IsKeyPressed(KEY_TWO))
+        selected = Types::CellType::WATER;
+    if (IsKeyPressed(KEY_THREE))
+        selected = Types::CellType::WALL;
+
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
         int grid_x = static_cast<float> (GetMouseX()) / GetScreenWidth() * GRID_WIDTH;
         int grid_y = static_cast<float> (GetMouseY()) / GetScreenHeight() * GRID_HEIGHT;
 
         if (grid_x < GRID_WIDTH - 1 && grid_x >= 0 && 
-            grid_y < GRID_HEIGHT - 1 && grid_y >= 0) 
+            grid_y < GRID_HEIGHT - 1 && grid_y >= 0 &&
+            getGrid().get(grid_y, grid_x) == Types::CellType::EMPTY) 
         {
-            currentGrid().put(grid_y, grid_x, Types::CellType::SAND);
+            getGrid().put(grid_y, grid_x, selected);
         }
     }
 };

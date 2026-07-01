@@ -1,5 +1,6 @@
 #pragma once
 #include "raylib.h"
+#include <string_view>
 
 namespace Types {
 
@@ -17,6 +18,21 @@ namespace Types {
         { 64,  164, 223, 255 },
         { 90,  90,  90,  255 }
     };
+
+    constexpr std::string_view getCellName(CellType type) {
+        switch (type) {
+            case CellType::EMPTY: 
+                return "EMPTY";
+            case CellType::SAND:
+                return "SAND";
+            case CellType::WATER:
+                return "WATER";
+            case CellType::WALL:
+                return "WALL";
+            default:
+                return "NONE";
+        }
+    }
 
     inline constexpr Color GetCellTypeColor(CellType type) {
         return CellTypeColors[type];

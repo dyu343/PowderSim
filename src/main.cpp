@@ -2,11 +2,13 @@
 #include <vector>
 #include <cstdint>
 #include <cmath>
+#include <string>
 #include "raylib.h"
 #include "simulation_context.h"
 #include "cell_types.h"
 #include "constants.h"
 #include "render_util.h"
+
 
 int main() {
     using namespace constants;
@@ -30,7 +32,7 @@ int main() {
     Texture2D grid_texture = RenderUtils::generateTexture(color_buffer);
 
     float accumulator = 0.0f;
-    constexpr float stepInterval = 1.0f / 60.0f;
+    constexpr float stepInterval = 1.0f / 30.0f;
 
     while (!WindowShouldClose())
     {   
@@ -59,6 +61,8 @@ int main() {
                 );
             EndShaderMode();
             DrawFPS(20, 10);
+            std::string selected_cell {std::string(Types::getCellName(context.selected))};
+            DrawText(TextFormat("SELECTED: %s (1-3 TO SWITCH)", selected_cell.c_str()), 20, 40, 20, RAYWHITE);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
         context.pollInput();
