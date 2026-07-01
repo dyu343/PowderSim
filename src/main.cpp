@@ -21,7 +21,7 @@ int main() {
     std::vector<std::uint8_t> color_buffer;
     color_buffer.reserve(3 * GRID_WIDTH * GRID_HEIGHT);
 
-    InitWindow(screenWidth, screenHeight, "PowderSim");
+    InitWindow(screenWidth, screenHeight, "Powder Game");
 
     SetTargetFPS(60);
 
@@ -29,8 +29,14 @@ int main() {
 
     Texture2D grid_texture = RenderUtils::generateTexture(color_buffer);
 
+    float accumulator = 0.0f;
+    constexpr float stepInterval = 1.0f / 60.0f;
+
     while (!WindowShouldClose())
     {   
+        float dt = GetFrameTime();
+        accumulator += dt;
+
         Rectangle viewport = {0, 0, 
             static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())};
 
@@ -43,7 +49,6 @@ int main() {
         SetShaderValueTexture(shader, sampler2Dloc, grid_texture);
 
         BeginDrawing();
-        
             BeginShaderMode(shader);
                 DrawTexturePro(grid_texture, 
                     {0, 0, static_cast<float>(grid_texture.width), static_cast<float>(grid_texture.height)},
@@ -53,11 +58,15 @@ int main() {
                     RAYWHITE
                 );
             EndShaderMode();
-            
             DrawFPS(20, 10);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
         context.pollInput();
+
+        while (accumulator >= stepInterval) {
+            context.step(stepInterval);
+            accumulator -= stepInterval;
+        }
 
         // Update active texture to current state of grid.
         UpdateTexture(grid_texture, color_buffer.data());

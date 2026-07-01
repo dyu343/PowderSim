@@ -3,14 +3,14 @@
 
 using std::vector;
 
-void RenderUtils::generateColorBuffer(vector<std::uint8_t>& color_buffer, Grid& grid) {
+void RenderUtils::generateColorBuffer(vector<std::uint8_t>& color_buffer, const Grid& grid) {
     using namespace constants;
     using namespace Types;
 
     color_buffer.clear();
 
-    for (int r = 0; r < GRID_HEIGHT; ++r) {
-        for (int c = 0; c < GRID_WIDTH; ++c) {
+    for (int r {0}; r < GRID_HEIGHT; ++r) {
+        for (int c {0}; c < GRID_WIDTH; ++c) {
             CellType cell_type = grid.get(r, c);
 
             color_buffer.push_back(CellTypeColors[cell_type].r);

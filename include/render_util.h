@@ -13,7 +13,7 @@ namespace RenderUtils {
     */
     void generateColorBuffer(
         std::vector<std::uint8_t>& color_buffer, 
-        Grid& grid
+        const Grid& grid
     );
 
     Texture2D generateTexture(std::vector<std::uint8_t>& color_buffer);

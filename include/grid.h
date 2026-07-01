@@ -8,6 +8,8 @@ private:
 public:
     std::vector<Types::CellType> data;
     Grid();
+    Types::CellType get(int row, int col) const;
     void put(int row, int col, Types::CellType cell_type);
-    Types::CellType get(int row, int col);
+    void swap(int row1, int col1, int row2, int col2);
+    void clear();
 };

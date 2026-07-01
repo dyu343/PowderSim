@@ -6,14 +6,30 @@ Grid::Grid() {
     std::cout << "GRID: Initializing grid..\n";
 
     // Reserve space, and initialize with EMPTY cell grids.
-    this->data.reserve(constants::GRID_WIDTH * constants::GRID_HEIGHT);
-    this->data.resize(constants::GRID_WIDTH * constants::GRID_HEIGHT, Types::CellType::EMPTY);
+    data.reserve(constants::GRID_WIDTH * constants::GRID_HEIGHT);
+    data.resize(constants::GRID_WIDTH * constants::GRID_HEIGHT, Types::CellType::EMPTY);
 }
 
+// Put cell_type @ row & column.
 void Grid::put(int row, int col, Types::CellType cell_type) {
-    this->data[row * constants::GRID_WIDTH + col] = cell_type;
+    //if (data[row * constants::GRID_WIDTH + col] == Types::CellType::EMPTY)
+        data[row * constants::GRID_WIDTH + col] = cell_type;
 }
 
-Types::CellType Grid::get(int row, int col) {
-    return this->data[row * constants::GRID_WIDTH + col];
+// Get cell @ row and column
+Types::CellType Grid::get(int row, int col) const {
+    return data[row * constants::GRID_WIDTH + col];
+}
+
+// Swap cells at (row1, col1) and (row2, col2).
+void Grid::swap(int row1, int col1, int row2, int col2) {
+    Types::CellType cell1 = get(row1, col1);
+    Types::CellType cell2 = get(row2, col2);
+
+    put(row1, col1, cell2);
+    put(row2, col2, cell1);
+}
+
+void Grid::clear() {
+    std::fill(data.begin(), data.end(), Types::CellType::EMPTY);
 }
