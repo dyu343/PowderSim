@@ -14,8 +14,8 @@
 int main() {
     using namespace constants;
 
-    constexpr unsigned int screenWidth = 800;
-    constexpr unsigned int screenHeight = 800;
+    constexpr unsigned int screenWidth = 1600;
+    constexpr unsigned int screenHeight = 900;
 
     SimulationContext context = SimulationContext::get();
 
