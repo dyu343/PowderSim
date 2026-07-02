@@ -34,7 +34,7 @@ int main() {
     Texture2D grid_texture = RenderUtils::generateTexture(color_buffer);
 
     float accumulator = 0.0f;
-    constexpr float stepInterval = 1.0f / 30.0f;
+    constexpr float physicsStep = 1.0f / 30.0f;
 
     while (!WindowShouldClose())
     {   
@@ -72,9 +72,9 @@ int main() {
 
         context.pollInput();
 
-        while (accumulator >= stepInterval) {
-            context.step(stepInterval);
-            accumulator -= stepInterval;
+        while (accumulator >= physicsStep) {
+            context.step(physicsStep);
+            accumulator -= physicsStep;
         }
 
         // Update active texture to current state of grid.
