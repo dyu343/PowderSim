@@ -76,6 +76,18 @@ void SimulationContext::step(float dt) {
                     writeGrid.put(y, x, CellType::SAND);
                 }
             }
+
+            if (cell == CellType::WATER) {
+                if (readGrid.get(y+1, x) == CellType::EMPTY) {
+                    writeGrid.put(y+1, x, CellType::WATER);
+                } else if (readGrid.get(y+1, x-1) == CellType::EMPTY) {
+                    writeGrid.put(y+1, x-1, CellType::WATER);
+                } else if (readGrid.get(y+1, x+1) == CellType::EMPTY) {
+                    writeGrid.put(y+1, x+1, CellType::WATER);
+                } else {
+                    writeGrid.put(y, x, CellType::WATER);
+                }
+            }
         }
     }
 
