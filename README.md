@@ -1,11 +1,14 @@
-# Install packages with vcpkg:
+# Setup
+## Install raylib submodule:
 ```powershell
-vcpkg install
+git submodule update --init --recursive
 ```
-
-# Build with Ninja:
+# Build with CMake:
 ```powershell
-cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/path/to/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake
-i
 cmake --build build
 ```
+# To run:
+```powershell
+./build/game
+```
+
