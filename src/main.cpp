@@ -34,7 +34,7 @@ int main() {
     Texture2D grid_texture = RenderUtils::generateTexture(color_buffer);
 
     float accumulator = 0.0f;
-    constexpr float physicsStep = 1.0f / 30.0f;
+    constexpr float physicsStep = 1.0f / 60.0f;
 
     while (!WindowShouldClose())
     {   
