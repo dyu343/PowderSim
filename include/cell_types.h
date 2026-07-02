@@ -13,10 +13,10 @@ namespace Types {
     };
 
     inline constexpr Color CellTypeColors[cell_count] = {
-        { 0,   0,   0,   255 },
-        { 194, 178, 128, 255 },
-        { 64,  164, 223, 255 },
-        { 90,  90,  90,  255 },
+        { 0,   0,   0,   0 },
+        { 164, 148, 98, 255 },
+        { 44,  144, 203, 255 },
+        { 30,  30,  30,  255 },
     };
 
     constexpr std::string_view getCellName(CellType type) {

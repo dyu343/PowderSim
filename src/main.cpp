@@ -63,7 +63,7 @@ int main() {
             DrawFPS(20, 10);
             // selected_cell should be sufficiently small, such that it won't get allocated to the heap.
             std::string selected_cell {std::string(Types::getCellName(context.selected))};
-            DrawText(TextFormat("SELECTED: %s (1-3 TO SWITCH)", selected_cell.c_str()), 20, 40, 20, RAYWHITE);
+            DrawText(TextFormat("SELECTED: %s (1-4 TO SWITCH)", selected_cell.c_str()), 20, 40, 20, RAYWHITE);
         EndDrawing(); // Ends drawing; swaps framebuffer.
 
         context.pollInput();

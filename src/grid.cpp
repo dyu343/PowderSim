@@ -12,14 +12,17 @@ Grid::Grid() {
 
 // Put cell_type @ row & column.
 void Grid::put(int row, int col, Types::CellType cell_type) {
-    if (data[row * constants::GRID_WIDTH + col] == Types::CellType::EMPTY)
+    if (col < 0 || col >= constants::GRID_WIDTH || row < 0 || row >= constants::GRID_HEIGHT)
+        return;
+
+    if (data[row * constants::GRID_WIDTH + col] == Types::CellType::EMPTY || cell_type == Types::CellType::EMPTY)
         data[row * constants::GRID_WIDTH + col] = cell_type;
 }
 
 // Get cell @ row and column
 Types::CellType Grid::get(int row, int col) const {
-    if (col < 0 || col > constants::GRID_WIDTH-2 || row < 0 || row > constants::GRID_HEIGHT-2)
-            return static_cast<Types::CellType>(-1);
+    if (col < 0 || col >= constants::GRID_WIDTH || row < 0 || row >= constants::GRID_HEIGHT)
+        return static_cast<Types::CellType>(-1);
 
     return data[row * constants::GRID_WIDTH + col];
 }
