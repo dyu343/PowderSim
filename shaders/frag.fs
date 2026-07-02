@@ -27,6 +27,7 @@ void main()
     if (texelColor.rgb == vec3(44.0 / 255.0, 144.0 / 255.0, 203.0 / 255.0)) {
         r = (2.0 * random(animatedCoord) - 0.5) / 4;
     }
+    
     // Remove texture from CellType::EMPTY cells.
     if (texelColor.rgb == vec3(0.0 / 255, 0.0 / 255, 0.0 / 255)) {
         r = 0;

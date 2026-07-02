@@ -53,6 +53,15 @@ void SimulationContext::step(float dt) {
     Grid& readGrid = currentGrid();
     Grid& writeGrid = nextGrid();
 
+    auto tryMove = [&](int toY, int toX, CellType cellType) {
+        // Check if writeGrid has not already been updated yet.
+        if (readGrid.get(toY, toX) == CellType::EMPTY && writeGrid.get(toY, toX) == CellType::EMPTY) {
+            writeGrid.put(toY, toX, cellType);
+            return true;
+        }
+        return false;
+    };
+
     writeGrid.clear();
 
     for (int y {0}; y < constants::GRID_HEIGHT; ++y) {
@@ -77,22 +86,33 @@ void SimulationContext::step(float dt) {
                 }
             }
 
-            // Have to check both read and write buffers in cases where cells want to move into the same spot, but
-            // readGrid state is inconsistent.
+            // Read and write buffers are checked whenever two cells want to move into the same position.
             if (cell == CellType::WATER) {
-                if (readGrid.get(y+1, x) == CellType::EMPTY) {
-                    writeGrid.put(y+1, x, CellType::WATER);
-                } else if (readGrid.get(y+1, x-1) == CellType::EMPTY) {
-                    writeGrid.put(y+1, x-1, CellType::WATER);
-                } else if (readGrid.get(y+1, x+1) == CellType::EMPTY) {
-                    writeGrid.put(y+1, x+1, CellType::WATER);
-                } else if (readGrid.get(y, x-1) == CellType::EMPTY && writeGrid.get(y, x-1) == CellType::EMPTY) {
-                    writeGrid.put(y, x-1, CellType::WATER);
-                } else if (readGrid.get(y, x+1) == CellType::EMPTY && writeGrid.get(y, x+1) == CellType::EMPTY) {
-                    writeGrid.put(y, x+1, CellType::WATER);
-                } else {
-                    writeGrid.put(y, x, CellType::WATER);
+
+                // Determine which horizontal direction is favoured to move to.
+                const int horizontal = GetRandomValue(0, 1) == 0 ? -1 : 1;
+
+                if (tryMove(y + 1, x, CellType::WATER)) {
+                    continue;
                 }
+
+                if (horizontal == -1) {
+                    if (tryMove(y + 1, x - 1, CellType::WATER) ||
+                        tryMove(y + 1, x + 1, CellType::WATER) ||
+                        tryMove(y, x - 1, CellType::WATER) ||
+                        tryMove(y, x + 1, CellType::WATER)) {
+                        continue;
+                    }
+                } else {
+                    if (tryMove(y + 1, x + 1, CellType::WATER) ||
+                        tryMove(y + 1, x - 1, CellType::WATER) ||
+                        tryMove(y, x + 1, CellType::WATER) ||
+                        tryMove(y, x - 1, CellType::WATER)) {
+                        continue;
+                    }
+                }
+
+                writeGrid.put(y, x, CellType::WATER);
             }
         }
     }
