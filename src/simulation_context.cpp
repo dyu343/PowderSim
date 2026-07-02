@@ -77,6 +77,8 @@ void SimulationContext::step(float dt) {
                 }
             }
 
+            // Have to check both read and write buffers in cases where cells want to move into the same spot, but
+            // readGrid state is inconsistent.
             if (cell == CellType::WATER) {
                 if (readGrid.get(y+1, x) == CellType::EMPTY) {
                     writeGrid.put(y+1, x, CellType::WATER);

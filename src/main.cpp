@@ -2,6 +2,7 @@
 #include <vector>
 #include <cstdint>
 #include <cmath>
+#include <chrono>
 #include <string>
 #include "raylib.h"
 #include "simulation_context.h"
@@ -28,6 +29,7 @@ int main() {
     SetTargetFPS(120);
 
     Shader shader = LoadShader("shaders/vert.vs", "shaders/frag.fs");
+    int time_location = GetShaderLocation(shader, "iTime");
 
     Texture2D grid_texture = RenderUtils::generateTexture(color_buffer);
 
@@ -49,6 +51,8 @@ int main() {
     
         int sampler2Dloc = GetShaderLocation(shader, "texture0");
         SetShaderValueTexture(shader, sampler2Dloc, grid_texture);
+        float time_seconds = GetTime();
+        SetShaderValue(shader, time_location, &time_seconds, SHADER_UNIFORM_FLOAT);
 
         BeginDrawing();
             BeginShaderMode(shader);
